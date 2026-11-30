@@ -303,6 +303,8 @@ Apuntar el `DocumentRoot` del VirtualHost directamente a la carpeta pública de 
 
 > **Advertencia de seguridad:** Nunca se debe exponer la carpeta raíz `laravel/` ni el archivo `.env` como directorio público de Apache. El único punto de entrada HTTP permitido debe ser `laravel/public/`.
 
+El [`.htaccess` de la raíz](.htaccess) es un puente temporal para ejecutar el proyecto desde `htdocs/SENA_SERVITECA_1`: envía la portada y las rutas de la aplicación a `laravel/public` y permite que Apache sirva los recursos heredados. Si se configura el VirtualHost con `laravel/public` como `DocumentRoot`, Apache debe entrar directamente por esa carpeta; no se debe publicar la raíz completa del repositorio.
+
 ---
 
 ## ⚙️ Configuración del archivo .env
@@ -377,17 +379,26 @@ No publiques ni compartas la contraseña de aplicación. Si SMTP no está config
 
 ## 🧪 Pruebas y compilación de recursos
 
+La guía completa explica qué valida cada suite, cómo probar los módulos manualmente en XAMPP y cuáles son las limitaciones de las pruebas automatizadas: [Guía de pruebas y verificación](laravel/docs/pruebas.md).
+
 Todos los comandos siguientes se ejecutan dentro del directorio `laravel/`:
 
 ```bash
-# Ejecutar suite de pruebas automatizadas (PHPUnit)
+# Ejecutar todas las pruebas automatizadas
 php artisan test
 
-# Compilar recursos frontend en modo desarrollo (hot-reload)
+# Ejecutar solo las pruebas unitarias o funcionales
+php artisan test --testsuite=Unit
+php artisan test --testsuite=Feature
+
+# Iniciar frontend en modo desarrollo con recarga automática
 npm run dev
 
-# Compilar y minificar recursos para producción
+# Compilar y minificar los recursos frontend
 npm run build
+
+# Consultar las rutas registradas
+php artisan route:list
 
 # Limpiar cachés de configuración, rutas y vistas
 php artisan optimize:clear
@@ -397,15 +408,15 @@ php artisan optimize:clear
 
 ## 📁 Estructura del proyecto
 
-El repositorio mantiene una separación clara entre la portada estática inicial, los archivos heredados de referencia y la aplicación principal desarrollada en **Laravel**:
+La aplicación principal es **Laravel**. Los estilos, scripts e imágenes de la portada siguen temporalmente en las carpetas raíz porque algunos módulos heredados todavía pueden usarlos; Laravel los sirve mediante rutas controladas mientras se completa la migración.
 
 ```text
 Proyecto-SenaServiControl/
 │
-├── codigos_php/                # Módulos PHP procedurales de referencia heredada
-├── css/                        # Hojas de estilo de la portada estática
-├── imagenes/                   # Recursos gráficos e identidad visual
-├── js/                         # Scripts de la portada estática
+├── codigos_php/                # Módulos heredados; retirar solo tras migrarlos y probarlos
+├── css/                        # Recursos heredados, servidos temporalmente por Laravel
+├── imagenes/                   # Recursos heredados, servidos temporalmente por Laravel
+├── js/                         # Recursos heredados, servidos temporalmente por Laravel
 │
 ├── laravel/                    # Aplicación principal Laravel 12
 │   ├── app/
@@ -422,7 +433,8 @@ Proyecto-SenaServiControl/
 │   ├── resources/
 │   │   ├── css/                # Estilos fuente compilados con Vite
 │   │   ├── js/                 # Scripts fuente compilados con Vite
-│   │   └── views/              # Plantillas Blade (layouts, módulos y reportes PDF)
+│   │   └── views/              # Plantillas Blade (incluida la portada home.blade.php)
+│   ├── docs/                   # Diseño y estado de la migración MVC
 │   ├── routes/
 │   │   └── web.php             # Definición de rutas web protegidas
 │   ├── storage/                # Logs, sesiones y archivos temporales generados
@@ -434,9 +446,24 @@ Proyecto-SenaServiControl/
 │
 ├── .gitignore                  # Exclusión de archivos sensibles (.env, vendor, node_modules)
 ├── .htaccess                   # Reglas de enrutamiento en servidor Apache
-├── index.html                  # Página de presentación pública inicial
 └── README.md                   # Documentación técnica del repositorio
 ```
+
+### Dónde hacer cambios nuevos
+
+| Si vas a cambiar… | Trabaja en… |
+|---|---|
+| Una URL o endpoint | `laravel/routes/web.php` o `laravel/routes/api.php` |
+| Validación de formularios | `laravel/app/Http/Requests/` |
+| Consultas y relaciones con la base | `laravel/app/Models/` |
+| Lógica de una petición | `laravel/app/Http/Controllers/` |
+| Lógica reutilizable | `laravel/app/Services/` |
+| Una página o componente | `laravel/resources/views/`, agrupado por módulo |
+| Estilos o JavaScript de Laravel | `laravel/resources/css/` y `laravel/resources/js/` |
+| Pruebas | `laravel/tests/Feature/` o `laravel/tests/Unit/` |
+| Documentación de diseño o migración | `laravel/docs/` |
+
+No agregues funciones nuevas a `codigos_php/`; esa carpeta se conserva solo para completar la migración. Consulta el [mapa de migración MVC](laravel/docs/migracion-mvc.md) antes de retirar un archivo heredado y el [sistema de diseño](laravel/docs/design.md) antes de cambiar la interfaz.
 
 ---
 

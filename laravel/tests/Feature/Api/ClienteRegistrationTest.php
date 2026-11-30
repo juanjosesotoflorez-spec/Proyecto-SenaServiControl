@@ -74,7 +74,7 @@ class ClienteRegistrationTest extends LegacyApiTestCase
             ->assertSee('Un carácter especial')
             ->assertSee('data-password-guidance hidden', false)
             ->assertSee('data-password-success hidden', false)
-            ->assertSee('../../index.html', false);
+            ->assertSee('href="'.route('inicio').'"', false);
 
         $response = $this->post(route('register.store'), [
             'usuario' => 'nuevo-cliente',

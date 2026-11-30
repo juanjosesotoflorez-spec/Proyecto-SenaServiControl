@@ -5,6 +5,7 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ClientePerfilController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EntregaVehiculoController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\ServicioController;
 use App\Http\Controllers\SolicitudServicioController;
@@ -16,57 +17,11 @@ Route::get('/', function () {
     return redirect()->route('inicio');
 });
 
-Route::get('/inicio', function () {
-    $landingPath = base_path('../index.html');
-    abort_unless(is_file($landingPath), 404);
-
-    $html = file_get_contents($landingPath);
-    abort_if($html === false, 500);
-
-    $html = str_replace([
-        'href="laravel/public/login"',
-        'href="laravel/public/register"',
-        'href="css/',
-        'href="js/',
-        'src="css/',
-        'src="js/',
-        'src="imagenes/',
-    ], [
-        'href="login"',
-        'href="register"',
-        'href="inicio/css/',
-        'href="inicio/js/',
-        'src="inicio/css/',
-        'src="inicio/js/',
-        'src="inicio/imagenes/',
-    ], $html);
-
-    return response($html, 200, [
-        'Content-Type' => 'text/html; charset=UTF-8',
-    ]);
-})->name('inicio');
-
-Route::get('/inicio/{folder}/{file}', function (string $folder, string $file) {
-    abort_unless(in_array($folder, ['css', 'js', 'imagenes'], true), 404);
-
-    $root = realpath(base_path('../'.$folder));
-    $path = realpath($root.DIRECTORY_SEPARATOR.$file);
-    abort_unless(is_string($root) && is_string($path), 404);
-    abort_unless(str_starts_with($path, $root.DIRECTORY_SEPARATOR), 404);
-    abort_unless(is_file($path), 404);
-
-    $mime = match (pathinfo($path, PATHINFO_EXTENSION)) {
-        'css' => 'text/css',
-        'js' => 'application/javascript',
-        'png' => 'image/png',
-        'jpg', 'jpeg' => 'image/jpeg',
-        'gif' => 'image/gif',
-        'svg' => 'image/svg+xml',
-        default => 'application/octet-stream',
-    };
-
-    return response()->file($path, ['Content-Type' => $mime]);
-})->where('folder', 'css|js|imagenes')->where('file', '[^/]+');
+Route::get('/inicio', [HomeController::class, 'index'])->name('inicio');
+Route::get('/inicio/{folder}/{file}', [HomeController::class, 'asset'])
+    ->where('folder', 'css|js|imagenes')
+    ->where('file', '[^/]+')
+    ->name('inicio.asset');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');

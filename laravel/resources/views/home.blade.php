@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Serviteca SENA</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261119-home-redesign-v1">
-  <script src="js/form-validation.js?v=20261109-confirm" defer></script>
+  <link rel="stylesheet" href="{{ route('inicio.asset', ['folder' => 'css', 'file' => 'style.css']) }}?v=20261119-home-redesign-v1">
+  <script src="{{ route('inicio.asset', ['folder' => 'js', 'file' => 'form-validation.js']) }}?v=20261109-confirm" defer></script>
 </head>
 <body>
   <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
@@ -17,7 +17,7 @@
   <nav class="navbar navbar-expand-lg fixed-top home-navbar" aria-label="Navegación principal">
     <div class="container">
       <a class="navbar-brand brand-with-logo" href="#inicio">
-        <img src="imagenes/sena_logo_marca.png" alt="SENA" class="brand-logo" width="58" height="58">
+        <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'sena_logo_marca.png']) }}" alt="SENA" class="brand-logo" width="58" height="58">
         <span>Serviteca SENA</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
@@ -38,8 +38,8 @@
             <a class="nav-link" href="#contacto">Contacto</a>
           </li>
         </ul>
-        <a class="btn home-login-btn me-lg-2" href="laravel/public/login">Iniciar sesión</a>
-        <a class="btn home-register-btn" href="laravel/public/register">Registrarse</a>
+        <a class="btn home-login-btn me-lg-2" href="{{ route('login') }}">Iniciar sesión</a>
+        <a class="btn home-register-btn" href="{{ route('register') }}">Registrarse</a>
       </div>
     </div>
   </nav>
@@ -54,37 +54,37 @@
         </div>
         <div class="carousel-inner">
           <div class="carousel-item active" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
-            <img src="imagenes/ima1.png" class="d-block w-100" alt="Mantenimiento automotriz">
+            <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'ima1.png']) }}" class="d-block w-100" alt="Mantenimiento automotriz">
             <div class="carousel-caption hero-caption">
               <span class="hero-kicker">Cuidado automotriz SENA</span>
               <h1>Tu vehículo, en buenas manos</h1>
               <p>Servicios automotrices con atención confiable, procesos claros y seguimiento para cada etapa.</p>
               <div class="hero-actions">
                 <a class="hero-cta hero-cta-primary" href="#servicios">Conoce nuestros servicios <span aria-hidden="true">→</span></a>
-                <a class="hero-cta hero-cta-secondary" href="laravel/public/login">Iniciar sesión</a>
+                <a class="hero-cta hero-cta-secondary" href="{{ route('login') }}">Iniciar sesión</a>
               </div>
             </div>
           </div>
           <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
-            <img src="imagenes/ima2.png" class="d-block w-100" alt="Diagnóstico de vehículos">
+            <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'ima2.png']) }}" class="d-block w-100" alt="Diagnóstico de vehículos">
             <div class="carousel-caption hero-caption">
               <span class="hero-kicker">Tecnología y experiencia</span>
               <h2>Diagnósticos claros. Decisiones seguras.</h2>
               <p>Identificamos las necesidades de tu vehículo y te acompañamos con información organizada y transparente.</p>
               <div class="hero-actions">
                 <a class="hero-cta hero-cta-primary" href="#servicios">Explora los servicios <span aria-hidden="true">→</span></a>
-                <a class="hero-cta hero-cta-secondary" href="laravel/public/register">Crear mi cuenta</a>
+                <a class="hero-cta hero-cta-secondary" href="{{ route('register') }}">Crear mi cuenta</a>
               </div>
             </div>
           </div>
           <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
-            <img src="imagenes/ima3.png" class="d-block w-100" alt="Atención técnica especializada">
+            <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'ima3.png']) }}" class="d-block w-100" alt="Atención técnica especializada">
             <div class="carousel-caption hero-caption">
               <span class="hero-kicker">Acompañamiento de principio a fin</span>
               <h2>El cuidado que te mantiene en movimiento</h2>
               <p>Consulta tus servicios y mantente al tanto de los avances de tu vehículo desde un solo lugar.</p>
               <div class="hero-actions">
-                <a class="hero-cta hero-cta-primary" href="laravel/public/register">Regístrate ahora <span aria-hidden="true">→</span></a>
+                <a class="hero-cta hero-cta-primary" href="{{ route('register') }}">Regístrate ahora <span aria-hidden="true">→</span></a>
                 <a class="hero-cta hero-cta-secondary" href="#contacto">Contáctanos</a>
               </div>
             </div>
@@ -120,28 +120,28 @@
             <div class="row g-3">
               <div class="col-sm-6">
                 <div class="card-custom p-3 about-card home-card" data-reveal>
-                  <img src="imagenes/mision.png" alt="Misión" class="about-card-image">
+                  <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'mision.png']) }}" alt="Misión" class="about-card-image">
                   <h5 class="texto-verde">Misión</h5>
                   <p class="texto-gris mb-0">Garantizar un servicio técnico eficiente, confiable y con acompañamiento permanente.</p>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="card-custom p-3 about-card home-card" data-reveal>
-                  <img src="imagenes/vision.png" alt="Visión" class="about-card-image">
+                  <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'vision.png']) }}" alt="Visión" class="about-card-image">
                   <h5 class="texto-verde">Visión</h5>
                   <p class="texto-gris mb-0">Ser referente en gestión automotriz del SENA, con calidad y trazabilidad.</p>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="card-custom p-3 about-card home-card" data-reveal>
-                  <img src="imagenes/objetivo.png" alt="Objetivos" class="about-card-image">
+                  <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'objetivo.png']) }}" alt="Objetivos" class="about-card-image">
                   <h5 class="texto-verde">Objetivos</h5>
                   <p class="texto-gris mb-0">Mejorar tiempos, organización, control y seguimiento de cada servicio.</p>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="card-custom p-3 about-card home-card" data-reveal>
-                  <img src="imagenes/equipo.png" alt="Equipo" class="about-card-image">
+                  <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'equipo.png']) }}" alt="Equipo" class="about-card-image">
                   <h5 class="texto-verde">Equipo</h5>
                   <p class="texto-gris mb-0">Profesionales comprometidos con la calidad, la seguridad y la formación técnica.</p>
                 </div>
@@ -223,7 +223,7 @@
             <h2 class="section-title home-section-title">Hablemos de tu vehículo</h2>
             <p class="home-section-intro">Cuéntanos qué necesitas y nuestro equipo se pondrá en contacto contigo.</p>
             <div id="contactoMensaje" class="alert d-none" role="alert" aria-live="assertive"></div>
-            <form id="contactoForm" class="contact-form-panel" action="laravel/public/api/contacto" method="POST" data-skip-confirmation="true">
+            <form id="contactoForm" class="contact-form-panel" action="{{ route('api.contacto.store') }}" method="POST" data-skip-confirmation="true">
               <div class="mb-3">
                 <label class="form-label" for="contactoNombre">Nombre</label>
                 <input
@@ -331,7 +331,7 @@
       <div class="row g-4 footer-main">
         <div class="col-lg-5">
           <a class="footer-brand" href="#inicio">
-            <img src="imagenes/sena_logo_marca.png" alt="SENA" class="footer-logo" width="76" height="74" loading="lazy">
+            <img src="{{ route('inicio.asset', ['folder' => 'imagenes', 'file' => 'sena_logo_marca.png']) }}" alt="SENA" class="footer-logo" width="76" height="74" loading="lazy">
             <span>Serviteca SENA</span>
           </a>
           <p class="footer-description">Atención automotriz confiable, con procesos claros para el cuidado y seguimiento de cada vehículo.</p>
@@ -359,6 +359,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js?v=20261119-contact-mail-v1"></script>
+  <script src="{{ route('inicio.asset', ['folder' => 'js', 'file' => 'main.js']) }}?v=20261119-contact-mail-v1"></script>
 </body>
 </html>

@@ -120,7 +120,7 @@ La navegación visible se genera en `resources/views/layouts/partials/navigation
 
 ### Landing pública
 
-La página pública se conserva en `index.html` y contiene:
+La página pública está en `resources/views/home.blade.php` y contiene:
 
 - inicio o hero;
 - nosotros;
@@ -128,7 +128,7 @@ La página pública se conserva en `index.html` y contiene:
 - contacto;
 - enlaces a inicio de sesión y registro Laravel.
 
-En Laravel puede mostrarse mediante la ruta `/inicio`.
+La vista la renderiza `HomeController` mediante la ruta `/inicio`. Los enlaces usan rutas nombradas; los archivos CSS, JavaScript e imágenes todavía se sirven desde las carpetas heredadas de la raíz mediante la ruta nombrada `inicio.asset`.
 
 ## 7. Componentes
 

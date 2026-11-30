@@ -22,13 +22,34 @@ class LegacyAuthRoutesTest extends TestCase
             ->assertRedirect(route('inicio'));
     }
 
-    public function test_landing_page_auth_links_are_relative_to_the_project_directory(): void
+    public function test_landing_page_uses_named_routes_without_legacy_public_directory_paths(): void
     {
-        $landingPage = file_get_contents(base_path('../index.html'));
+        $this->get(route('inicio'))
+            ->assertOk()
+            ->assertSee('href="'.route('login').'"', false)
+            ->assertSee('href="'.route('register').'"', false)
+            ->assertSee('action="'.route('api.contacto.store').'"', false)
+            ->assertDontSee('laravel/public/');
+    }
 
-        self::assertIsString($landingPage);
-        self::assertStringContainsString('href="laravel/public/login"', $landingPage);
-        self::assertStringContainsString('href="laravel/public/register"', $landingPage);
+    public function test_landing_page_route_preserves_clean_links_and_serves_its_assets(): void
+    {
+        $this->get(route('inicio'))
+            ->assertOk()
+            ->assertSee(route('inicio.asset', ['folder' => 'css', 'file' => 'style.css']).'?v=', false)
+            ->assertSee(route('inicio.asset', ['folder' => 'js', 'file' => 'main.js']).'?v=', false);
+
+        $this->get(route('inicio.asset', ['folder' => 'css', 'file' => 'style.css']))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'text/css; charset=utf-8');
+
+        $this->get(route('inicio.asset', ['folder' => 'js', 'file' => 'main.js']))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/javascript');
+
+        $this->get(route('inicio.asset', ['folder' => 'imagenes', 'file' => 'ima1.png']))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
     }
 
     public function test_dashboard_redirects_guests_to_login(): void

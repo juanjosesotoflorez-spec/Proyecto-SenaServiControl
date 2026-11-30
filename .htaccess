@@ -1,11 +1,28 @@
+# Evita que Apache muestre la lista de archivos si alguien visita una carpeta.
 Options -Indexes
+
+# Activa las reglas de reescritura de Apache.
 RewriteEngine On
 
-# Serve the static landing page and its assets at the project root.
+# Ruta base del proyecto cuando se ejecuta desde XAMPP (htdocs/SENA_SERVITECA_1).
+# Si se cambia el nombre de la carpeta del proyecto, hay que actualizar este valor.
 RewriteBase /SENA_SERVITECA_1/
-RewriteRule ^$ index.html [L]
-RewriteRule ^(?:index\.html|css/.*|js/.*|imagenes/.*)$ - [L,NC]
 
-# Route application requests through Laravel's public front controller.
+# Envía la página inicial a Laravel, que renderiza la portada Blade.
+# 302 indica una redirección temporal; L detiene la evaluación de más reglas.
+RewriteRule ^$ laravel/public/inicio [R=302,L]
+
+# Mantiene funcionando los enlaces antiguos que todavía apuntan a index.html.
+RewriteRule ^index\.html$ laravel/public/inicio [R=302,L,NC]
+
+# Deja que Apache entregue directamente los recursos heredados existentes.
+# Estas carpetas se conservan temporalmente porque algunos módulos antiguos las usan.
+RewriteRule ^(?:css/.*|js/.*|imagenes/.*)$ - [L,NC]
+
+# Para las demás URL, evita volver a redirigir si ya están dentro de laravel/public.
+# Esto previene un ciclo de redirecciones al entrar a una ruta Laravel.
 RewriteCond %{REQUEST_URI} !^/SENA_SERVITECA_1/laravel/public(?:/|$) [NC]
+
+# Envía login, registro, API y demás rutas a la única entrada pública de Laravel.
+# Se conserva la ruta solicitada después de laravel/public/ (por ejemplo, /login).
 RewriteRule ^(.*)$ laravel/public/$1 [R=302,L]
